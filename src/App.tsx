@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Shield, AlertTriangle, Search, Code, Terminal, ExternalLink, Loader2, Globe, FileCode, Download } from "lucide-react";
+import { Shield, AlertTriangle, Search, Code, Terminal, ExternalLink, Loader2, Globe, FileCode, Download, Lock, Unlock, Link, Eye, EyeOff, UserCheck, UserX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -102,6 +102,12 @@ NIVEL DE RIESGO: ${result.riesgo.toUpperCase()}
 ANÁLISIS DE PELIGRO:
 ${result.explicación}
 
+DETALLES ESPECÍFICOS:
+-------------------
+- Transmisión en texto plano: ${result.detalles_especificos?.transmision_texto_plano ? "DETECTADO" : "Limpio"}
+- Fuga en URL (Query Strings): ${result.detalles_especificos?.fuga_url ? "DETECTADO" : "Limpio"}
+- Scripts de terceros intrusivos: ${result.detalles_especificos?.scripts_terceros_intrusivos ? "DETECTADO" : "Limpio"}
+
 EVIDENCIA DETECTADA:
 -------------------
 ${result.evidencia}
@@ -133,17 +139,20 @@ Generado por Magecart Sentinel v1.0.4
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 font-sans selection:bg-red-500/30">
-      <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-12">
+    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 font-sans selection:bg-red-500/30 relative overflow-hidden">
+      <div className="scanline" />
+      <div className="max-w-6xl mx-auto p-3 sm:p-6 lg:p-12 relative z-10">
         {/* Header */}
-        <header className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <header className="mb-6 md:mb-12 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="p-2.5 sm:p-3 bg-red-500/10 rounded-xl border border-red-500/20">
-              <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-red-500" />
+            <div className="p-2 sm:p-3 bg-red-500/10 rounded-xl border border-red-500/20">
+              <Shield className="w-5 h-5 sm:w-8 sm:h-8 text-red-500" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Magecart Sentinel</h1>
-              <p className="text-xs sm:text-sm text-slate-400">Analizador de skimming digital y exfiltración de datos</p>
+              <h1 className="text-xl sm:text-3xl font-bold tracking-tighter text-white uppercase italic">
+                Magecart <span className="text-red-600">Sentinel</span>
+              </h1>
+              <p className="text-[9px] sm:text-xs text-slate-500 font-mono uppercase tracking-[0.2em]">Cyber-Intelligence Unit // v1.0.4</p>
             </div>
           </div>
           <div className="flex items-center self-start md:self-auto gap-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-slate-900/50 rounded-full border border-slate-800">
@@ -159,57 +168,59 @@ Generado por Magecart Sentinel v1.0.4
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Card className="bg-slate-900/40 border-slate-800 backdrop-blur-sm overflow-hidden h-full flex flex-col">
-              <CardHeader className="border-b border-slate-800 bg-slate-900/20">
+            <Card className="bg-slate-900/40 border-slate-800 backdrop-blur-md overflow-hidden h-full flex flex-col border-t-red-500/20">
+              <CardHeader className="border-b border-slate-800 bg-slate-950/40">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Search className="w-4 h-4 text-slate-400" />
-                    <CardTitle className="text-sm font-mono uppercase tracking-wider text-slate-300">Configuración de Escaneo</CardTitle>
+                    <div className="p-1 bg-red-500/10 rounded border border-red-500/20">
+                      <Search className="w-3 h-3 text-red-500" />
+                    </div>
+                    <CardTitle className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">Scan_Config // Input</CardTitle>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="p-4 sm:p-6 flex-1">
+              <CardContent className="p-3 sm:p-6 flex-1">
                 <Tabs defaultValue="url" className="w-full" onValueChange={setActiveTab}>
                   <TabsList className="grid w-full grid-cols-2 bg-slate-950/50 border border-slate-800 h-auto p-1">
                     <TabsTrigger 
                       value="url" 
-                      className="data-[state=active]:bg-red-600 data-[state=active]:text-white py-2 text-xs sm:text-sm"
+                      className="data-[state=active]:bg-red-600 data-[state=active]:text-white py-1.5 sm:py-2 text-[10px] sm:text-sm"
                     >
-                      <Globe className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <Globe className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
                       URL Sitio
                     </TabsTrigger>
                     <TabsTrigger 
                       value="code" 
-                      className="data-[state=active]:bg-red-600 data-[state=active]:text-white py-2 text-xs sm:text-sm"
+                      className="data-[state=active]:bg-red-600 data-[state=active]:text-white py-1.5 sm:py-2 text-[10px] sm:text-sm"
                     >
-                      <FileCode className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <FileCode className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
                       Manual
                     </TabsTrigger>
                   </TabsList>
                   
-                  <TabsContent value="url" className="mt-6 space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="url" className="text-slate-400 text-xs uppercase tracking-widest">URL del E-commerce</Label>
+                  <TabsContent value="url" className="mt-4 sm:mt-6 space-y-3 sm:space-y-4">
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <Label htmlFor="url" className="text-slate-400 text-[9px] sm:text-xs uppercase tracking-widest">URL del E-commerce</Label>
                       <Input
                         id="url"
                         placeholder="https://tienda-ejemplo.com"
-                        className="bg-slate-950/50 border-slate-800 focus:border-red-500/50 focus:ring-red-500/20 text-slate-200"
+                        className="bg-slate-950/50 border-slate-800 focus:border-red-500/50 focus:ring-red-500/20 text-slate-200 text-xs sm:text-sm h-9 sm:h-10"
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
                       />
-                      <p className="text-[10px] text-slate-500 italic">
-                        El sistema accederá a la URL y analizará los scripts incrustados en busca de patrones maliciosos.
+                      <p className="text-[9px] sm:text-[10px] text-slate-500 italic">
+                        El sistema accederá a la URL y analizará los scripts incrustados.
                       </p>
                     </div>
                   </TabsContent>
                   
-                  <TabsContent value="code" className="mt-6 space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="code" className="text-slate-400 text-xs uppercase tracking-widest">Snippet de JavaScript</Label>
+                  <TabsContent value="code" className="mt-4 sm:mt-6 space-y-3 sm:space-y-4">
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <Label htmlFor="code" className="text-slate-400 text-[9px] sm:text-xs uppercase tracking-widest">Snippet de JavaScript</Label>
                       <Textarea
                         id="code"
                         placeholder="Pega aquí el código JavaScript sospechoso..."
-                        className="min-h-[200px] sm:min-h-[250px] bg-slate-950/50 border-slate-800 focus:border-red-500/50 focus:ring-red-500/20 font-mono text-xs sm:text-sm p-4 resize-none placeholder:text-slate-700 text-slate-300 leading-relaxed"
+                        className="min-h-[150px] sm:min-h-[250px] bg-slate-950/50 border-slate-800 focus:border-red-500/50 focus:ring-red-500/20 font-mono text-[10px] sm:text-sm p-3 sm:p-4 resize-none placeholder:text-slate-700 text-slate-300 leading-relaxed"
                         value={code}
                         onChange={(e) => setCode(e.target.value)}
                       />
@@ -245,11 +256,13 @@ Generado por Magecart Sentinel v1.0.4
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <Card className="bg-slate-900/40 border-slate-800 backdrop-blur-sm h-full flex flex-col">
-              <CardHeader className="border-b border-slate-800 bg-slate-900/20">
+            <Card className="bg-slate-900/40 border-slate-800 backdrop-blur-md h-full flex flex-col border-t-red-500/20">
+              <CardHeader className="border-b border-slate-800 bg-slate-950/40">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-slate-400" />
-                  <CardTitle className="text-sm font-mono uppercase tracking-wider text-slate-300">Reporte de Inteligencia</CardTitle>
+                  <div className="p-1 bg-red-500/10 rounded border border-red-500/20">
+                    <Terminal className="w-3 h-3 text-red-500" />
+                  </div>
+                  <CardTitle className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">Intel_Report // Output</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="flex-1 p-6">
@@ -298,10 +311,10 @@ Generado por Magecart Sentinel v1.0.4
                       animate={{ opacity: 1, scale: 1 }}
                       className="space-y-6"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex flex-col gap-1">
-                          <span className="text-xs font-mono text-slate-500 uppercase tracking-widest">Nivel de Amenaza</span>
-                          <Badge className={`px-4 py-1 text-sm font-bold uppercase tracking-wider border w-fit ${getRiskColor(result.riesgo)}`}>
+                          <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Nivel de Amenaza</span>
+                          <Badge className={`px-3 sm:px-4 py-0.5 sm:py-1 text-xs sm:text-sm font-bold uppercase tracking-wider border w-fit ${getRiskColor(result.riesgo)}`}>
                             {result.riesgo}
                           </Badge>
                         </div>
@@ -309,9 +322,9 @@ Generado por Magecart Sentinel v1.0.4
                           variant="outline" 
                           size="sm" 
                           onClick={handleExport}
-                          className="border-slate-800 bg-slate-900/50 hover:bg-slate-800 text-slate-300 gap-2"
+                          className="border-slate-800 bg-slate-900/50 hover:bg-slate-800 text-slate-300 gap-2 h-8 sm:h-9 text-[10px] sm:text-xs"
                         >
-                          <Download className="w-4 h-4" />
+                          <Download className="w-3 h-3 sm:w-4 sm:h-4" />
                           Exportar TXT
                         </Button>
                       </div>
@@ -321,23 +334,83 @@ Generado por Magecart Sentinel v1.0.4
                           <AlertTriangle className="w-4 h-4 text-yellow-500" />
                           Análisis de Peligro
                         </h3>
-                        <p className="text-sm text-slate-400 leading-relaxed bg-slate-800/30 p-4 rounded-lg border border-slate-800">
-                          {result.explicación}
-                        </p>
+                        <div className="bg-slate-900/60 p-4 rounded-lg border-l-2 border-red-500/50 relative overflow-hidden">
+                          <div className="absolute top-0 right-0 p-1">
+                            <Terminal className="w-3 h-3 text-slate-800" />
+                          </div>
+                          <p className="text-sm text-slate-400 leading-relaxed">
+                            {result.explicación}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                        <motion.div 
+                          whileHover={{ scale: 1.02 }}
+                          className={`p-2 sm:p-4 rounded-xl border flex flex-col items-center justify-center text-center gap-2 sm:gap-3 transition-all duration-500 ${result.detalles_especificos?.transmision_texto_plano ? 'bg-red-500/10 border-red-500/30 cyber-glow-red' : 'bg-green-500/5 border-green-500/20'}`}
+                        >
+                          <div className={`p-1.5 sm:p-2 rounded-full ${result.detalles_especificos?.transmision_texto_plano ? 'bg-red-500/20' : 'bg-green-500/20'}`}>
+                            {result.detalles_especificos?.transmision_texto_plano ? <Unlock className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" /> : <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" />}
+                          </div>
+                          <div className="space-y-0.5 sm:space-y-1">
+                            <span className="text-[8px] sm:text-[10px] uppercase font-bold tracking-widest block text-slate-500">Texto Plano</span>
+                            <span className={`text-[7px] sm:text-[9px] font-mono ${result.detalles_especificos?.transmision_texto_plano ? 'text-red-400' : 'text-green-400'}`}>
+                              {result.detalles_especificos?.transmision_texto_plano ? 'VULNERABLE' : 'PROTEGIDO'}
+                            </span>
+                          </div>
+                        </motion.div>
+
+                        <motion.div 
+                          whileHover={{ scale: 1.02 }}
+                          className={`p-2 sm:p-4 rounded-xl border flex flex-col items-center justify-center text-center gap-2 sm:gap-3 transition-all duration-500 ${result.detalles_especificos?.fuga_url ? 'bg-red-500/10 border-red-500/30 cyber-glow-red' : 'bg-green-500/5 border-green-500/20'}`}
+                        >
+                          <div className={`p-1.5 sm:p-2 rounded-full ${result.detalles_especificos?.fuga_url ? 'bg-red-500/20' : 'bg-green-500/20'}`}>
+                            {result.detalles_especificos?.fuga_url ? <Link className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" /> : <Link className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" />}
+                          </div>
+                          <div className="space-y-0.5 sm:space-y-1">
+                            <span className="text-[8px] sm:text-[10px] uppercase font-bold tracking-widest block text-slate-500">Fuga en URL</span>
+                            <span className={`text-[7px] sm:text-[9px] font-mono ${result.detalles_especificos?.fuga_url ? 'text-red-400' : 'text-green-400'}`}>
+                              {result.detalles_especificos?.fuga_url ? 'DETECTADO' : 'LIMPIO'}
+                            </span>
+                          </div>
+                        </motion.div>
+
+                        <motion.div 
+                          whileHover={{ scale: 1.02 }}
+                          className={`p-2 sm:p-4 rounded-xl border flex flex-col items-center justify-center text-center gap-2 sm:gap-3 transition-all duration-500 ${result.detalles_especificos?.scripts_terceros_intrusivos ? 'bg-red-500/10 border-red-500/30 cyber-glow-red' : 'bg-green-500/5 border-green-500/20'}`}
+                        >
+                          <div className={`p-1.5 sm:p-2 rounded-full ${result.detalles_especificos?.scripts_terceros_intrusivos ? 'bg-red-500/20' : 'bg-green-500/20'}`}>
+                            {result.detalles_especificos?.scripts_terceros_intrusivos ? <UserX className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" /> : <UserCheck className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" />}
+                          </div>
+                          <div className="space-y-0.5 sm:space-y-1">
+                            <span className="text-[8px] sm:text-[10px] uppercase font-bold tracking-widest block text-slate-500">Scripts 3ros</span>
+                            <span className={`text-[7px] sm:text-[9px] font-mono ${result.detalles_especificos?.scripts_terceros_intrusivos ? 'text-red-400' : 'text-green-400'}`}>
+                              {result.detalles_especificos?.scripts_terceros_intrusivos ? 'INTRUSIVO' : 'SEGURO'}
+                            </span>
+                          </div>
+                        </motion.div>
                       </div>
 
                       <Separator className="bg-slate-800" />
 
                       <div className="space-y-3">
                         <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
-                          <Code className="w-4 h-4 text-blue-500" />
+                          <Code className="w-4 h-4 text-red-500" />
                           Evidencia Detectada
                         </h3>
-                        <ScrollArea className="h-[180px] w-full rounded-lg border border-slate-800 bg-black/40 p-4">
-                          <pre className="text-xs font-mono text-blue-400 leading-relaxed whitespace-pre-wrap">
-                            {result.evidencia}
-                          </pre>
-                        </ScrollArea>
+                        <div className="relative group">
+                          <div className="absolute -inset-0.5 bg-red-500/20 rounded-lg blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                          <ScrollArea className="h-[180px] w-full rounded-lg border border-slate-800 bg-black/80 p-4 relative">
+                            <div className="absolute top-2 right-2 flex gap-1">
+                              <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                              <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                              <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+                            </div>
+                            <pre className="text-xs font-mono text-red-400/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/40">
+                              {result.evidencia}
+                            </pre>
+                          </ScrollArea>
+                        </div>
                       </div>
 
                       <Alert className="bg-red-500/5 border-red-500/20">
